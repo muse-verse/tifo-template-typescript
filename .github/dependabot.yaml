@@ -20,5 +20,5 @@ updates:
     schedule:
       interval: weekly
     groups:
-      node:
-        patterns: ['node']
+      node-images:
+        patterns: ['*']

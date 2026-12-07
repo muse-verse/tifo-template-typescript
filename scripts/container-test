@@ -3,6 +3,7 @@
 set -euo pipefail
 image=${1:?Pass a local image}
 [[ $(docker image inspect --format '{{.Config.User}}' "$image") == '10001:10001' ]]
+[[ $(docker run --rm --entrypoint /nodejs/bin/node "$image" --version) == "v$(cat .node-version)" ]]
 id=$(docker run -d --read-only -e PORT=9090 -p 127.0.0.1::9090 "$image")
 trap 'docker logs "$id"; docker rm -f "$id" >/dev/null' EXIT
 address=$(docker port "$id" 9090/tcp)

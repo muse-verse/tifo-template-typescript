@@ -29,6 +29,6 @@ The default JSON logs go to stdout with service name, version, request ID, route
 
 `make help` lists the developer commands. `make check` runs formatting, typed linting, compilation, tests, and coverage. Tests run against the emitted JavaScript. `make test-concurrency` covers concurrent requests and shutdown. Node.js has no direct equivalent of the Go race detector.
 
-Use `make docker-build docker-test` to test the non-root container with a read-only root filesystem. Run `make security` to audit the lockfile, workflows, source, and image. Dependabot opens reviewed updates for npm, Actions, and base image pins. Update the Node pin, npm pin, and Docker digests together.
+Use `make docker-build docker-test` to test the non-root container with a read-only root filesystem. The distroless runtime contains Node and the production dependencies. Build tooling stays in the builder stages. Run `make security` to audit the lockfile, workflows, source, and image. Dependabot opens reviewed updates for npm, Actions, and base image pins. Update the Node pin, npm pin, and Docker digests together.
 
 In a generated repository, a `vMAJOR.MINOR.PATCH` tag on a commit reachable from the default branch triggers a release. It scans the OCI image before publishing the same artifact to GHCR. The release includes version and commit tags, SBOM, provenance, and the image digest. Publishing uses that repository's Actions token. The starter repository itself does not publish images.

@@ -12,11 +12,11 @@ case ${1:?Use repo, image, or oci} in
   image)
     mkdir -p target/trivy-cache
     docker save "${2:?Pass the local image}" --output target/image.tar
-    docker run --rm -v "$PWD/target:/scan:ro" -v "$PWD/target/trivy-cache:/root/.cache/trivy" "$trivy" image --no-progress --input /scan/image.tar --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
+    docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/target:/scan:ro" -v "$PWD/target/trivy-cache:/cache" "$trivy" image --cache-dir /cache --no-progress --input /scan/image.tar --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
     ;;
   oci)
     mkdir -p target/trivy-cache
-    docker run --rm -v "$PWD/target:/scan:ro" -v "$PWD/target/trivy-cache:/root/.cache/trivy" "$trivy" image --no-progress --input /scan/oci --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
+    docker run --rm --user "$(id -u):$(id -g)" -v "$PWD/target:/scan:ro" -v "$PWD/target/trivy-cache:/cache" "$trivy" image --cache-dir /cache --no-progress --input /scan/oci --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1
     ;;
   *) exit 2 ;;
 esac
