@@ -2,7 +2,7 @@
 
 # Tifo TypeScript service template
 
-A small Fastify HTTP service with strict TypeScript and the shared Tifo runtime, CI, and container contract. The starter runs without external services. The template is private, so your GitHub credentials need access to it and permission to create the destination repository.
+A small Fastify HTTP service with strict TypeScript and the shared Tifo runtime, CI, and container contract. The starter runs without external services. The template is public. Your GitHub credentials need permission to create the destination repository.
 
 ## Start a service
 
