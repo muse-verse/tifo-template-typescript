@@ -7,7 +7,7 @@ A small Fastify HTTP service with strict TypeScript and the shared Tifo runtime,
 ## Start a service
 
 ```sh
-tifo init --owner YOUR_ORG --name orders-api --template typescript --dir ./orders-api
+tifo app init --owner YOUR_ORG --name orders-api --template typescript --dir ./orders-api
 cd orders-api
 make setup
 make run
