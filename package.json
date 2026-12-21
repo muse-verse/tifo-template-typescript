@@ -20,13 +20,13 @@
     "coverage": "node --test --experimental-test-coverage --test-coverage-include='dist/*.js' test/*.test.mjs"
   },
   "dependencies": {
-    "fastify": "5.12.8"
+    "fastify": "5.12.10"
   },
   "devDependencies": {
-    "@types/node": "26.6.11",
-    "eslint": "10.16.0",
-    "prettier": "3.10.2",
+    "@types/node": "26.6.12",
+    "eslint": "10.17.0",
+    "prettier": "3.10.3",
     "typescript": "6.0.3",
-    "typescript-eslint": "8.75.0"
+    "typescript-eslint": "8.76.0"
   }
 }
